@@ -9,10 +9,10 @@
 		},
 		
 		"installation": {
-			"copy": [
-				["x86/*.dll", "windows/syswow64"],
-				["x64/*.dll", "windows/system32"]
-			]
+			"copy": {
+				"x86/*.dll": "windows/syswow64",
+				"x64/*.dll": "windows/system32"
+			}
 		},
 		"uninstallation": {
 			"delete": [
