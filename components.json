@@ -1,0 +1,107 @@
+{
+	"DXVK": {
+		"repository": "doitsujin/DXVK",
+		"version_extraction": {"from": 1},
+		"assets_filter": {
+			"mode": "blacklist",
+			"name": "PREFIX::dxvk-native",
+			"content_type": "NOT::application/gzip"
+		},
+		
+		"installation": {
+			"move": [
+				["x86/*.dll", "windows/syswow64"],
+				["x64/*.dll", "windows/system32"]
+			]
+		},
+		"uninstallation": {
+			"delete": [
+				"windows/syswow64/d3d8.dll",
+				"windows/syswow64/d3d9.dll",
+				"windows/syswow64/d3d10core.dll",
+				"windows/syswow64/d3d11.dll",
+				"windows/syswow64/dxgi.dll",
+				"windows/system32/d3d8.dll",
+				"windows/system32/d3d9.dll",
+				"windows/system32/d3d10core.dll",
+				"windows/system32/d3d11.dll",
+				"windows/system32/dxgi.dll",
+			]
+		},
+		"overrides": [
+			{"d3d8": "native"},
+			{"d3d9": "native"},
+			{"d3d10core": "native"},
+			{"d3d11": "native"},
+			{"dxgi": "native"}
+		]
+	},
+	
+	"DXVK-GPLasync": {
+		"description": "A DXVK-async fork updated to work with newer DXVK versions and GPL",
+		"provides": "DXVK",
+		
+		"versions": {
+			"3.1.1-1": {
+				"downloads": {
+					"https://gitlab.com/Ph42oN/dxvk-gplasync/-/raw/main/releases/dxvk-gplasync-v3.1.1-1.tar.gz": "dxvk-gplasync-v3.1.1-1.tar.gz"
+				}
+			},
+			"3.0-1": {
+				"downloads": {
+					"https://gitlab.com/Ph42oN/dxvk-gplasync/-/raw/main/releases/dxvk-gplasync-v3.0-1.tar.gz": "dxvk-gplasync-v3.0-1.tar.gz"
+				}
+			}
+		}
+	},
+	
+	"VKD3D-Proton": {
+		"repository": "HansKristian-Work/vkd3d-proton",
+		"version_extraction": {"from": 1},
+		"assets_filter": {
+			"mode": "blacklist",
+			"content_type": "NOT::application/gzip"
+		},
+		
+		"installation": {
+			"copy": {
+				"x64/*.dll": "windows/system32",
+				"x86/*.dll": "windows/syswow64"
+			}
+		},
+		"uninstallation": {
+			"delete": [
+				"windows/syswow64/d3d12.dll",
+				"windows/syswow64/d3d12core.dll",
+				"windows/system32/d3d12.dll",
+				"windows/system32/d3d12core.dll"
+			]
+		},
+		"overrides": {
+			"d3d12": "native",
+			"d3d12core": "native"
+		}
+	},
+	
+	"Cabinet": {
+		"description": "A core Windows library used to compress and extract .cab archives",
+		"version": "5.00",
+		
+		"downloads": {
+			"https://msdl.microsoft.com/download/symbols/cabinet.dll/6699B5F02c000/cabinet.dll": "cabinet.dll",
+			"https://msdl.microsoft.com/download/symbols/cabinet.dll/E40FDA3A22000/cabinet.dll": "cabinet32.dll"
+		},
+		"installation": {
+			"copy": {
+				"cabinet.dll": "windows/system32",
+				"cabinet32.dll": "windows/syswow64/cabinet.dll"
+			}
+		},
+		"uninstallation": {
+			"delete": ["windows/system32/cabinet.dll", "windows/syswow64/cabinet.dll"]
+		},
+		"overrides": {
+			"cabinet": "native"
+		}
+	}
+}
