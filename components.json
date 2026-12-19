@@ -9,7 +9,7 @@
 		},
 		
 		"installation": {
-			"move": [
+			"copy": [
 				["x86/*.dll", "windows/syswow64"],
 				["x64/*.dll", "windows/system32"]
 			]
