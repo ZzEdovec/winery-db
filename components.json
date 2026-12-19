@@ -28,13 +28,13 @@
 				"windows/system32/dxgi.dll",
 			]
 		},
-		"overrides": [
-			{"d3d8": "native"},
-			{"d3d9": "native"},
-			{"d3d10core": "native"},
-			{"d3d11": "native"},
-			{"dxgi": "native"}
-		]
+		"overrides": {
+			"d3d8": "native",
+			"d3d9": "native",
+			"d3d10core": "native",
+			"d3d11": "native",
+			"dxgi": "native"
+		}
 	},
 	
 	"DXVK-GPLasync": {
