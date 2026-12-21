@@ -1,9 +1,9 @@
 {
 	"DXVK": {
+		"proton_supported": false,
 		"repository": "doitsujin/DXVK",
 		"version_extraction": {"from": 1},
 		"assets_filter": {
-			"mode": "blacklist",
 			"name": "PREFIX::dxvk-native",
 			"content_type": "NOT::application/gzip"
 		},
@@ -56,10 +56,10 @@
 	},
 	
 	"VKD3D-Proton": {
+		"proton_supported": false,
 		"repository": "HansKristian-Work/vkd3d-proton",
 		"version_extraction": {"from": 1},
 		"assets_filter": {
-			"mode": "blacklist",
 			"content_type": "NOT::application/gzip"
 		},
 		
